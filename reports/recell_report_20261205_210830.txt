@@ -1,0 +1,44 @@
+==============================================================================
+  RECELL AI | TEAM REGENX — SUSTAINABILITY & SECOND-LIFE ENERGY REPORT
+  Generated: 2026-12-05T21:08:30
+==============================================================================
+
+1. EXECUTIVE SUMMARY
+   Total Modules Screened      : 100
+   Fleet Diversion Rate        : 40.00%
+   Assembled Virtual Packs     : 15
+   Total Recoverable Energy    : 146.13 kWh
+   Est. Module Mass Diverted   : 2467.4 kg
+
+2. SCREENING DISPOSITION
+   REUSE_CANDIDATE         :  40 ( 40.0%)
+   INSPECTION_REQUIRED     :  15 ( 15.0%)
+   SAFETY_HOLD             :   6 (  6.0%)
+   RECYCLING_ASSESSMENT    :  39 ( 39.0%)
+
+3. APPLICATION CAPACITY ALLOCATION
+   Community Microgrid Storage   :    0.00 kWh
+   Solar Energy Storage          :   30.74 kWh
+   Solar Streetlight Storage     :   65.43 kWh
+   Low-Power Backup Systems      :   49.96 kWh
+
+4. ASSEMBLED VIRTUAL STORAGE PACKS
+   PACK-01 | Low-Power Backup Systems    | LFP |  8.47 kWh | Avg SoH: 88.25% | R-Spread: 0.23 mOhm | [BATT-034, BATT-045]
+   PACK-02 | Low-Power Backup Systems    | LFP |  8.27 kWh | Avg SoH: 86.19% | R-Spread: 0.53 mOhm | [BATT-019, BATT-100]
+   PACK-03 | Low-Power Backup Systems    | NCA |  8.44 kWh | Avg SoH: 79.96% | R-Spread: 0.17 mOhm | [BATT-053, BATT-097]
+   PACK-04 | Low-Power Backup Systems    | NCA |  8.33 kWh | Avg SoH: 78.89% | R-Spread: 0.67 mOhm | [BATT-022, BATT-048]
+   PACK-05 | Low-Power Backup Systems    | NCA |  7.87 kWh | Avg SoH: 74.54% | R-Spread: 1.00 mOhm | [BATT-008, BATT-046]
+   PACK-06 | Low-Power Backup Systems    | NMC |  8.58 kWh | Avg SoH: 74.47% | R-Spread: 0.09 mOhm | [BATT-006, BATT-026]
+   PACK-07 | Solar Energy Storage        | NMC | 15.63 kWh | Avg SoH: 90.48% | R-Spread: 0.49 mOhm | [BATT-004, BATT-047, BATT-052]
+   PACK-08 | Solar Energy Storage        | NMC | 15.11 kWh | Avg SoH: 87.44% | R-Spread: 0.82 mOhm | [BATT-078, BATT-088, BATT-096]
+   PACK-09 | Solar Streetlight Storage   | LFP |  8.75 kWh | Avg SoH: 91.14% | R-Spread: 0.47 mOhm | [BATT-018, BATT-087]
+   PACK-10 | Solar Streetlight Storage   | NCA |  9.66 kWh | Avg SoH: 91.43% | R-Spread: 1.18 mOhm | [BATT-044, BATT-054]
+   PACK-11 | Solar Streetlight Storage   | NCA |  9.50 kWh | Avg SoH: 89.97% | R-Spread: 0.33 mOhm | [BATT-001, BATT-058]
+   PACK-12 | Solar Streetlight Storage   | NCA |  9.37 kWh | Avg SoH: 88.74% | R-Spread: 0.55 mOhm | [BATT-016, BATT-081]
+   PACK-13 | Solar Streetlight Storage   | NCA |  9.24 kWh | Avg SoH: 87.49% | R-Spread: 0.35 mOhm | [BATT-032, BATT-072]
+   PACK-14 | Solar Streetlight Storage   | NMC |  9.52 kWh | Avg SoH: 82.61% | R-Spread: 0.15 mOhm | [BATT-057, BATT-067]
+   PACK-15 | Solar Streetlight Storage   | NMC |  9.39 kWh | Avg SoH: 81.48% | R-Spread: 1.10 mOhm | [BATT-010, BATT-021]
+
+------------------------------------------------------------------------------
+Scope & Disclaimer: ReCell AI is an educational decision-support simulation inspired by UL 1974 screening principles. Mass diversion and energy recovery figures are conservative engineering simulation estimates and do not constitute certified battery safety testing or a certified LCA claim.
+==============================================================================

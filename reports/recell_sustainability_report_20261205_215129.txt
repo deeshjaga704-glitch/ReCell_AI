@@ -1,0 +1,48 @@
+==============================================================================
+  RECELL AI | TEAM REGENX — SUSTAINABILITY & SECOND-LIFE ENERGY REPORT
+  Generated: 2026-12-05T21:51:32
+==============================================================================
+
+1. EXECUTIVE SUMMARY
+   Total Modules Screened      : 126
+   Fleet Diversion Rate        : 42.06%
+   Assembled Virtual Packs     : 19
+   Total Recoverable Energy    : 198.26 kWh
+   Est. Module Mass Diverted   : 3251.3 kg
+
+2. SCREENING DISPOSITION
+   REUSE_CANDIDATE         :  53 ( 42.1%)
+   INSPECTION_REQUIRED     :  17 ( 13.5%)
+   SAFETY_HOLD             :  11 (  8.7%)
+   RECYCLING_ASSESSMENT    :  45 ( 35.7%)
+
+3. APPLICATION CAPACITY ALLOCATION
+   Community Microgrid Storage   :   60.05 kWh
+   Solar Energy Storage          :    0.00 kWh
+   Solar Streetlight Storage     :   72.49 kWh
+   Low-Power Backup Systems      :   65.72 kWh
+
+4. ASSEMBLED VIRTUAL STORAGE PACKS
+   PACK-01 | Community Microgrid Storage | NCA | 19.32 kWh | Avg SoH: 91.48% | R-Spread: 1.18 mOhm | [BATT-023, BATT-044, BATT-054, BATT-058]
+   PACK-02 | Community Microgrid Storage | NMC | 20.68 kWh | Avg SoH: 89.74% | R-Spread: 0.98 mOhm | [BATT-004, BATT-047, BATT-052, BATT-078]
+   PACK-03 | Community Microgrid Storage | NMC | 20.05 kWh | Avg SoH: 87.03% | R-Spread: 0.56 mOhm | [BATT-075, BATT-088, BATT-096, BATT-103]
+   PACK-04 | Low-Power Backup Systems    | LFP |  8.45 kWh | Avg SoH: 88.07% | R-Spread: 0.59 mOhm | [BATT-034, BATT-113]
+   PACK-05 | Low-Power Backup Systems    | LFP |  8.39 kWh | Avg SoH: 87.35% | R-Spread: 0.10 mOhm | [BATT-114, BATT-115]
+   PACK-06 | Low-Power Backup Systems    | LFP |  8.27 kWh | Avg SoH: 86.19% | R-Spread: 0.53 mOhm | [BATT-019, BATT-100]
+   PACK-07 | Low-Power Backup Systems    | LFP |  7.92 kWh | Avg SoH: 82.45% | R-Spread: 0.07 mOhm | [BATT-061, BATT-102]
+   PACK-08 | Low-Power Backup Systems    | NCA |  8.37 kWh | Avg SoH: 79.22% | R-Spread: 0.80 mOhm | [BATT-022, BATT-053]
+   PACK-09 | Low-Power Backup Systems    | NCA |  8.02 kWh | Avg SoH: 75.94% | R-Spread: 1.13 mOhm | [BATT-048, BATT-119]
+   PACK-10 | Low-Power Backup Systems    | NCA |  7.87 kWh | Avg SoH: 74.54% | R-Spread: 1.00 mOhm | [BATT-008, BATT-046]
+   PACK-11 | Low-Power Backup Systems    | NMC |  8.43 kWh | Avg SoH: 73.21% | R-Spread: 0.12 mOhm | [BATT-006, BATT-066]
+   PACK-12 | Solar Streetlight Storage   | LFP |  8.75 kWh | Avg SoH: 91.14% | R-Spread: 0.47 mOhm | [BATT-018, BATT-087]
+   PACK-13 | Solar Streetlight Storage   | LFP |  8.55 kWh | Avg SoH: 89.03% | R-Spread: 0.56 mOhm | [BATT-045, BATT-112]
+   PACK-14 | Solar Streetlight Storage   | NCA |  9.37 kWh | Avg SoH: 88.74% | R-Spread: 0.55 mOhm | [BATT-016, BATT-081]
+   PACK-15 | Solar Streetlight Storage   | NCA |  9.25 kWh | Avg SoH: 87.62% | R-Spread: 0.47 mOhm | [BATT-032, BATT-105]
+   PACK-16 | Solar Streetlight Storage   | NMC |  9.42 kWh | Avg SoH: 81.78% | R-Spread: 0.92 mOhm | [BATT-021, BATT-057]
+   PACK-17 | Solar Streetlight Storage   | NMC |  9.23 kWh | Avg SoH: 80.13% | R-Spread: 1.18 mOhm | [BATT-010, BATT-084]
+   PACK-18 | Solar Streetlight Storage   | NMC |  9.08 kWh | Avg SoH: 78.84% | R-Spread: 0.20 mOhm | [BATT-116, BATT-117]
+   PACK-19 | Solar Streetlight Storage   | NMC |  8.84 kWh | Avg SoH: 76.73% | R-Spread: 0.06 mOhm | [BATT-012, BATT-104]
+
+------------------------------------------------------------------------------
+Scope & Disclaimer: ReCell AI is an educational decision-support simulation inspired by UL 1974 screening principles. Mass diversion and energy recovery figures are conservative engineering simulation estimates and do not constitute certified battery safety testing or a certified LCA claim.
+==============================================================================
