@@ -127,7 +127,11 @@ def index():
     status_message: str | None = None
     active_tab = "dashboard"
 
-    if request.args.get("reset") == "1" or _SESSION_BATTERIES is None:
+    if request.args.get("reset") == "1":
+        _SESSION_BATTERIES = []
+        _SESSION_SOURCE = "Empty Workspace (Reset)"
+        status_message = "Workspace cleared — 0 modules screened. Upload a CSV or add a module manually."
+    elif _SESSION_BATTERIES is None:
         _SESSION_BATTERIES, _SESSION_SOURCE, warnings = _load_default_batteries()
 
     if request.method == "POST":
@@ -188,4 +192,5 @@ def index():
         app_labels=result["app_labels"],
         app_values=result["app_values"],
     )
+
 
