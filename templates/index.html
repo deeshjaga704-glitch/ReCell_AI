@@ -2113,9 +2113,14 @@
       }
     }
 
+        document.addEventListener("DOMContentLoaded", function () {
+      try { renderFallbackAppBars(); } catch (e) { console.error(e); }
+      try { renderFallbackTriageDonut(); } catch (e) { console.error(e); }
+    });
     initDashboardCharts();
     updateLivePreview();
   </script>
 </body>
 </html>
+
 
