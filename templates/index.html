@@ -1295,9 +1295,32 @@
                 <span>Second-Life Capacity by Application</span>
                 <span class="section-subtitle">Assembled pack energy (kWh)</span>
               </div>
-              <div id="appChartWrap" style="position: relative; height: 260px; width: 100%;">
-                <canvas id="appChart"></canvas>
-              </div>
+              <div id="appChartWrap" style="padding: 8px 0;">
+  {% set _app_map = (app_energy if app_energy is defined else (metrics.app_energy_kwh if metrics is defined and metrics.app_energy_kwh is defined else {})) or {} %}
+  {% set _colors = ['#EC4899', '#22D3EE', '#A855F7', '#FB923C'] %}
+  {% set _ns = namespace(max_v=1.0) %}
+  {% for k, v in _app_map.items() %}
+    {% if (v | float) > _ns.max_v %}{% set _ns.max_v = (v | float) %}{% endif %}
+  {% endfor %}
+  {% if _app_map | length > 0 %}
+    {% for k, v in _app_map.items() %}
+      {% set _val = v | float %}
+      {% set _pct = ((_val / _ns.max_v) * 100) | round(1) %}
+      {% set _c = _colors[loop.index0 % 4] %}
+      <div style="margin-bottom: 18px;">
+        <div style="display:flex; justify-content:space-between; font-size:0.84rem; margin-bottom:6px;">
+          <span style="color:#F8FAFC; font-weight:600;">{{ k }}</span>
+          <span class="mono" style="color:{{ _c }}; font-weight:700;">{{ "%.2f"|format(_val) }} kWh</span>
+        </div>
+        <div style="height:10px; background:rgba(255,255,255,0.07); border-radius:999px; overflow:hidden;">
+          <div style="height:100%; width:{{ _pct if _val > 0 else 2 }}%; background:{{ _c }}; border-radius:999px;"></div>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div style="color:#94A3B8; font-size:0.88rem; padding:24px 0;">No assembled pack energy data for this batch.</div>
+  {% endif %}
+</div>
             </div>
 
             <div class="card span-6">
@@ -1305,9 +1328,47 @@
                 <span>4-Lane Fleet Triage Breakdown</span>
                 <span class="section-subtitle">Interactive disposition share</span>
               </div>
-              <div id="triageChartWrap" style="position: relative; height: 260px; width: 100%;">
-                <canvas id="triageDonutChart"></canvas>
-              </div>
+              <div id="triageChartWrap" style="display:flex; align-items:center; justify-content:space-around; flex-wrap:wrap; gap:18px; min-height:240px;">
+  {% set _cnt = (counts if counts is defined else (metrics.decision_counts if metrics is defined and metrics.decision_counts is defined else {})) or {} %}
+  {% set _items = [
+    ('Reuse Candidate', (_cnt.get('REUSE_CANDIDATE', 0) | int), '#2DD4BF'),
+    ('Inspection Required', (_cnt.get('INSPECTION_REQUIRED', 0) | int), '#FB923C'),
+    ('Safety Hold', (_cnt.get('SAFETY_HOLD', 0) | int), '#F43F5E'),
+    ('Recycling Assessment', (_cnt.get('RECYCLING_ASSESSMENT', 0) | int), '#818CF8')
+  ] %}
+  {% set _total = (_items[0][1] + _items[1][1] + _items[2][1] + _items[3][1]) %}
+  {% set _circ = 464.96 %}
+  {% set _sns = namespace(offset=0.0) %}
+  <svg width="192" height="192" viewBox="0 0 192 192">
+    <circle cx="96" cy="96" r="74" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="22"></circle>
+    {% if _total > 0 %}
+      {% for lbl, val, col in _items %}
+        {% set _seg = (val / _total) * _circ %}
+        {% if val > 0 %}
+          <circle cx="96" cy="96" r="74" fill="none" stroke="{{ col }}" stroke-width="22"
+                  stroke-dasharray="{{ '%.2f'|format(_seg) }} {{ '%.2f'|format(_circ) }}"
+                  stroke-dashoffset="-{{ '%.2f'|format(_sns.offset) }}"
+                  transform="rotate(-90 96 96)"></circle>
+          {% set _sns.offset = _sns.offset + _seg %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+    <text x="96" y="92" text-anchor="middle" fill="#F8FAFC" font-size="22" font-weight="700">{{ _total }}</text>
+    <text x="96" y="112" text-anchor="middle" fill="#94A3B8" font-size="11">MODULES</text>
+  </svg>
+  <div style="flex:1; min-width:190px; display:flex; flex-direction:column; gap:10px;">
+    {% for lbl, val, col in _items %}
+      {% set _share = ((val / _total) * 100) if _total > 0 else 0 %}
+      <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.84rem;">
+        <span style="display:flex; align-items:center; gap:8px; color:#E2E8F0;">
+          <span style="width:10px; height:10px; border-radius:50%; background:{{ col }}; display:inline-block;"></span>
+          {{ lbl }}
+        </span>
+        <span class="mono" style="color:#F8FAFC; font-weight:700;">{{ val }} <span style="color:#94A3B8; font-weight:400;">({{ "%.1f"|format(_share) }}%)</span></span>
+      </div>
+    {% endfor %}
+  </div>
+</div>
             </div>
           </div>
         </section>
@@ -2122,5 +2183,6 @@
   </script>
 </body>
 </html>
+
 
 
