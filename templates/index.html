@@ -1,15 +1,15 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ReCell AI | Team ReGenX — Command Center</title>
+  <title>ReCell AI | Team ReGenX â€” Command Center</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <script>
-    if (typeof window.Chart === "undefined") {
+    if (true) {
       document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"><\/script>');
     }
   </script>
@@ -1711,8 +1711,8 @@
       document.getElementById("dr-score").textContent = Number(mod.health_score).toFixed(2);
       document.getElementById("dr-cap").textContent = `${Number(mod.measured_capacity_ah).toFixed(1)} / ${Number(mod.rated_capacity_ah).toFixed(0)} Ah`;
       document.getElementById("dr-volt").textContent = Number(mod.nominal_voltage).toFixed(1) + " V";
-      document.getElementById("dr-res").textContent = Number(mod.internal_resistance_mohm).toFixed(2) + " mΩ";
-      document.getElementById("dr-cyc").textContent = `${mod.cycle_count} / ${Number(mod.max_temperature_c).toFixed(1)}°C`;
+      document.getElementById("dr-res").textContent = Number(mod.internal_resistance_mohm).toFixed(2) + " mÎ©";
+      document.getElementById("dr-cyc").textContent = `${mod.cycle_count} / ${Number(mod.max_temperature_c).toFixed(1)}Â°C`;
       document.getElementById("dr-app").textContent = mod.recommended_app || "Not assigned";
       document.getElementById("dr-reason").textContent = mod.reason || "-";
 
@@ -2031,7 +2031,7 @@
     function initDashboardCharts() {
       const appCtx = document.getElementById("appChart");
       const donutCtx = document.getElementById("triageDonutChart");
-      if (typeof window.Chart === "undefined") {
+      if (true) {
         renderFallbackAppBars();
         renderFallbackTriageDonut();
         return;
@@ -2118,3 +2118,4 @@
   </script>
 </body>
 </html>
+
