@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReCell AI | Team ReGenX — Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script>
+    if (typeof window.Chart === "undefined") {
+      document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"><\/script>');
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #0D071A;
+      --bg-panel: #150C2E;
+      --card: rgba(24, 15, 52, 0.78);
+      --card-solid: #180F34;
+      --card-alt: rgba(45, 27, 89, 0.75);
+      --border: rgba(217, 70, 239, 0.2);
+      --border-strong: rgba(244, 114, 182, 0.42);
+      --text: #FAF5FF;
+      --muted: #C4B5FD;
+      --subtle: #A78BFA;
+      --accent: #EC4899;
+      --accent-glow: rgba(236, 72, 153, 0.34);
+      --accent-soft: rgba(236, 72, 153, 0.16);
+      --accent-border: rgba(236, 72, 153, 0.5);
+      --teal: #2DD4BF;
+      --teal-soft: rgba(45, 212, 191, 0.16);
+      --amber: #FB923C;
+      --amber-soft: rgba(251, 146, 60, 0.16);
+      --crimson: #F43F5E;
+      --crimson-soft: rgba(244, 63, 94, 0.18);
+      --slate: #818CF8;
+      --slate-soft: rgba(129, 140, 248, 0.18);
+      --cyan: #22D3EE;
+      --cyan-soft: rgba(34, 211, 238, 0.16);
+      --indigo: #A855F7;
+      --indigo-soft: rgba(168, 85, 247, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse 75% 50% at 10% -5%, rgba(236, 72, 153, 0.22), transparent),
+        radial-gradient(ellipse 65% 45% at 92% 0%, rgba(34, 211, 238, 0.18), transparent),
+        radial-gradient(ellipse 55% 45% at 50% 105%, rgba(168, 85, 247, 0.2), transparent),
+        radial-gradient(ellipse 40% 35% at 85% 75%, rgba(251, 146, 60, 0.12), transparent),
+        var(--bg);
+      background-attachment: fixed;
+      line-height: 1.5;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", Consolas, "Courier New", monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* App Shell Layout */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 264px 1fr;
+      min-height: 100vh;
+    }
+
+    @media (max-width: 1024px) {
+      .app-shell { grid-template-columns: 1fr; }
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 22px 16px;
+      background: rgba(17, 10, 38, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      z-index: 40;
+    }
+
+    @media (max-width: 1024px) {
+      .sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 14px 16px;
+        gap: 12px;
+      }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 4px 6px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #EC4899, #8B5CF6, #06B6D4);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      box-shadow: 0 0 26px rgba(236, 72, 153, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    @media (max-width: 1024px) {
+      .nav-group {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-item:hover {
+      background: rgba(30, 41, 59, 0.55);
+      color: var(--text);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(236, 72, 153, 0.24), rgba(139, 92, 246, 0.08));
+      border-color: var(--accent-border);
+      color: #FDF2F8;
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    .nav-badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text);
+    }
+
+    .nav-kbd {
+      font-size: 0.68rem;
+      color: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0 5px;
+    }
+
+    @media (max-width: 1024px) {
+      .nav-kbd, .sidebar-telemetry { display: none; }
+    }
+
+    .sidebar-telemetry {
+      margin-top: auto;
+      padding: 14px;
+      border-radius: 12px;
+      background: linear-gradient(160deg, rgba(35, 20, 74, 0.9), rgba(20, 12, 46, 0.92));
+      border: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #F472B6;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      animation: pulseGlow 2s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    /* Main Content Area */
+    .main-area {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    /* Sticky Top Command Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(13, 7, 26, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .source-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(236, 72, 153, 0.22), rgba(34, 211, 238, 0.18));
+      border: 1px solid rgba(244, 114, 182, 0.45);
+      color: #FBCFE8;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .csv-dropzone {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 9px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px dashed var(--border-strong);
+      transition: all 0.18s ease;
+    }
+
+    .csv-dropzone.drag-over {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 0 18px var(--accent-glow);
+    }
+
+    .file-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .file-trigger:hover { border-color: var(--cyan); }
+    .file-input-hidden { display: none; }
+
+    .file-name-preview {
+      font-size: 0.75rem;
+      color: var(--muted);
+      max-width: 140px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #EC4899, #8B5CF6);
+      color: #FFFFFF;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(236, 72, 153, 0.4);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-strong);
+      background: var(--card-alt);
+    }
+
+    /* Workspace Canvas */
+    .workspace {
+      padding: 20px 24px 44px;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .toast {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+      animation: fadeSlideIn 0.25s ease-out;
+    }
+
+    .toast-ok {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #A7F3D0;
+    }
+
+    .toast-warn {
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #FDE68A;
+    }
+
+    .toast-close {
+      background: transparent;
+      border: none;
+      color: inherit;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0.75;
+    }
+
+    .toast-close:hover { opacity: 1; }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .kpi-card {
+      position: relative;
+      padding: 16px 18px;
+      border-top: 3px solid var(--accent);
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
+    }
+
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .kpi-label {
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .kpi-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-sub {
+      margin-top: 6px;
+      font-size: 0.75rem;
+      color: var(--subtle);
+    }
+
+    /* Pipeline Flow Strip */
+    .pipeline-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .pipe-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      font-size: 0.78rem;
+    }
+
+    .pipe-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #6EE7B7;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.72rem;
+    }
+
+    .pipe-arrow {
+      color: var(--subtle);
+      font-size: 0.9rem;
+    }
+
+    /* Panels */
+    .tab-panel { display: none; animation: fadeSlideIn 0.22s ease-out; }
+    .tab-panel.active { display: block; }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    .span-12 { grid-column: span 12; }
+    .span-6 { grid-column: span 6; }
+
+    @media (max-width: 960px) {
+      .span-6 { grid-column: span 12; }
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .section-subtitle {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* Interactive 4-Lane Triage Cards */
+    .triage-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) { .triage-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .triage-grid { grid-template-columns: 1fr; } }
+
+    .triage-card {
+      background: rgba(7, 11, 20, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: left;
+      width: 100%;
+      color: inherit;
+    }
+
+    .triage-card:hover {
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .triage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .triage-name {
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .triage-pct {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .triage-count {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: rgba(30, 41, 59, 0.95);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Packs Toolbar & Cards */
+    .packs-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .filter-pill:hover { color: var(--text); border-color: var(--border-strong); }
+
+    .filter-pill.active {
+      background: var(--accent-soft);
+      color: #ECFDF5;
+      border-color: var(--accent);
+    }
+
+    .packs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 14px;
+    }
+
+    .pack-card {
+      background: rgba(7, 11, 20, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .pack-card:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+    }
+
+    .pack-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pack-id-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #EC4899, #8B5CF6);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.76rem;
+    }
+
+    .pack-app-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin-top: 5px;
+    }
+
+    .pack-kwh {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--cyan);
+      white-space: nowrap;
+    }
+
+    .pack-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chem-badge {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .chem-LFP { background: rgba(45, 212, 191, 0.18); color: #5EEAD4; border: 1px solid rgba(45, 212, 191, 0.45); }
+    .chem-NMC { background: rgba(34, 211, 238, 0.18); color: #67E8F9; border: 1px solid rgba(34, 211, 238, 0.45); }
+    .chem-NCA { background: rgba(236, 72, 153, 0.18); color: #F9A8D4; border: 1px solid rgba(236, 72, 153, 0.45); }
+
+    .spec-pill {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      background: var(--card-alt);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .r-pill-ok { background: var(--accent-soft); color: #6EE7B7; border: 1px solid var(--accent-border); }
+    .r-pill-warn { background: var(--amber-soft); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.4); }
+
+    .pack-members-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .module-pill-btn {
+      background: var(--cyan-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7DD3FC;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .module-pill-btn:hover {
+      background: rgba(56, 189, 248, 0.28);
+      transform: translateY(-1px);
+    }
+
+    /* Manual Add Guided Form */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .manual-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) { .manual-layout { grid-template-columns: 1fr; } }
+
+    .form-section {
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .form-section-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--cyan);
+      margin: 0 0 10px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 11px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .field input:focus, .field select:focus { border-color: var(--accent); }
+
+    .checks-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 10px;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+
+    .preview-card {
+      background: rgba(7, 11, 20, 0.9);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 18px;
+      height: fit-content;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Audit Table */
+    .audit-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .audit-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .search-input {
+      min-width: 220px;
+      flex: 1;
+      max-width: 340px;
+      padding: 8px 12px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.83rem;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--cyan); }
+
+    .filter-select {
+      padding: 8px 10px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.8rem;
+    }
+
+    .table-scroll {
+      max-height: 540px;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+
+    thead th {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: #1E1142;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border-strong);
+      text-align: left;
+      user-select: none;
+    }
+
+    thead th.sortable { cursor: pointer; }
+    thead th.sortable:hover { color: var(--text); }
+
+    tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tbody tr { cursor: pointer; transition: background 0.12s ease; }
+    tbody tr:hover { background: rgba(30, 41, 59, 0.52); }
+    tbody tr.highlight-row { background: rgba(56, 189, 248, 0.16); }
+
+    .soh-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 115px;
+    }
+
+    .soh-mini-track {
+      flex: 1;
+      height: 6px;
+      background: rgba(30, 41, 59, 0.95);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .badge {
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .badge-REUSE_CANDIDATE { color: #5EEAD4; background: var(--teal-soft); border: 1px solid rgba(45, 212, 191, 0.45); }
+    .badge-INSPECTION_REQUIRED { color: #FDBA74; background: var(--amber-soft); border: 1px solid rgba(251, 146, 60, 0.45); }
+    .badge-SAFETY_HOLD { color: #FDA4AF; background: var(--crimson-soft); border: 1px solid rgba(244, 63, 94, 0.45); }
+    .badge-RECYCLING_ASSESSMENT { color: #C7D2FE; background: var(--slate-soft); border: 1px solid rgba(129, 140, 248, 0.45); }
+
+    /* Slide-over Module Telemetry Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 90;
+      display: none;
+    }
+
+    .drawer-backdrop.open { display: block; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -430px;
+      width: min(420px, 92vw);
+      height: 100vh;
+      background: #130A2A;
+      border-left: 1px solid var(--border-strong);
+      box-shadow: -16px 0 40px rgba(0, 0, 0, 0.65);
+      z-index: 100;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+      transition: right 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .drawer.open { right: 0; }
+
+    .drawer-kv {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .kv-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+
+    .kv-k { font-size: 0.72rem; color: var(--muted); }
+    .kv-v { font-size: 0.96rem; font-weight: 700; margin-top: 2px; }
+
+    .disclaimer {
+      margin-top: 24px;
+      padding: 14px 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 0.79rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">R</div>
+        <div>
+          <div class="brand-title">ReCell AI</div>
+          <div class="brand-sub">Team ReGenX &bull; BMS</div>
+        </div>
+      </div>
+
+      <nav class="nav-group" aria-label="Primary Navigation">
+        <button class="nav-item {% if active_tab == 'dashboard' %}active{% endif %}" data-tab="dashboard" onclick="switchTab('dashboard', this)">
+          <span class="nav-item-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+            Dashboard
+          </span>
+          <span class="nav-kbd mono">1</span>
+        </button>
+
+        <button class="nav-item {% if active_tab == 'packs' %}active{% endif %}" data-tab="packs" onclick="switchTab('packs', this)">
+          <span class="nav-item-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            Virtual Packs
+          </span>
+          <span class="nav-badge mono">{{ packs|length }}</span>
+        </button>
+
+        <button class="nav-item {% if active_tab == 'manual' %}active{% endif %}" data-tab="manual" onclick="switchTab('manual', this)">
+          <span class="nav-item-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            Manual Add
+          </span>
+          <span class="nav-kbd mono">3</span>
+        </button>
+
+        <button class="nav-item {% if active_tab == 'audit' %}active{% endif %}" data-tab="audit" onclick="switchTab('audit', this)">
+          <span class="nav-item-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Screening Audit
+          </span>
+          <span class="nav-badge mono">{{ assessments|length }}</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-telemetry">
+        <div class="live-pill">
+          <span class="pulse-dot"></span>
+          UL 1974 Engine Ready
+        </div>
+        <div style="font-size: 0.78rem; color: var(--muted);">
+          Active Batch: <span class="mono" style="color: var(--text);">{{ source_label }}</span>
+        </div>
+        <div>
+          <div style="display:flex; justify-content:space-between; font-size:0.75rem; margin-bottom:4px;">
+            <span style="color:var(--muted);">Diversion Yield</span>
+            <span class="mono" style="color:var(--teal); font-weight:700;">{{ "%.1f"|format(metrics.diversion_rate_percent) }}%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: {{ metrics.diversion_rate_percent }}%; background: linear-gradient(90deg, #EC4899, #8B5CF6, #22D3EE);"></div>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:0.75rem; border-top:1px solid var(--border); padding-top:8px;">
+          <span style="color:var(--muted);">Unlocked</span>
+          <span class="mono" style="color:var(--cyan); font-weight:700;">{{ "%.2f"|format(metrics.total_recoverable_kwh) }} kWh</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <!-- Sticky Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <span style="font-weight: 700; font-size: 0.95rem;">Second-Life Battery Command Center</span>
+          <span class="source-badge mono">{{ source_label }}</span>
+        </div>
+
+        <div class="topbar-actions">
+          <form id="csv-upload-form" class="csv-dropzone" action="/" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="action" value="upload_csv" />
+            <label class="file-trigger" for="csv-file-input">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Choose CSV
+            </label>
+            <input id="csv-file-input" class="file-input-hidden" type="file" name="file" accept=".csv" required />
+            <span id="selected-file-name" class="file-name-preview mono">Drop CSV here</span>
+            <button class="btn" type="submit">Upload</button>
+          </form>
+
+          <button class="btn-ghost" type="button" onclick="downloadSampleCsv()">Sample CSV</button>
+          <a class="btn-ghost" href="/?reset=1">Reset</a>
+        </div>
+      </header>
+
+      <main class="workspace">
+        {% if status_message %}
+        <div class="toast toast-ok">
+          <span><strong>Pipeline Complete:</strong> {{ status_message }}</span>
+          <button class="toast-close" type="button" aria-label="Dismiss" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+        {% endif %}
+
+        {% if warnings %}
+        <div class="toast toast-warn">
+          <div>
+            <strong>Validation Notices:</strong>
+            {% for w in warnings[:5] %}<div>&bull; {{ w }}</div>{% endfor %}
+          </div>
+          <button class="toast-close" type="button" aria-label="Dismiss" onclick="this.parentElement.remove()">&times;</button>
+        </div>
+        {% endif %}
+
+        <!-- Top 5 KPI Cards -->
+        <section class="kpi-grid">
+          <div class="card kpi-card" style="border-top-color: var(--cyan);">
+            <div class="kpi-head">
+              <span class="kpi-label">Modules Screened</span>
+              <span class="kpi-icon" style="background: var(--cyan-soft); color: var(--cyan);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="18" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value mono count-up" data-target="{{ metrics.total_screened }}" data-decimals="0" style="color: var(--cyan);">{{ metrics.total_screened }}</div>
+            <div class="kpi-sub">UL 1974 multi-factor telemetry</div>
+          </div>
+
+          <div class="card kpi-card" style="border-top-color: var(--accent);">
+            <div class="kpi-head">
+              <span class="kpi-label">Recoverable Energy</span>
+              <span class="kpi-icon" style="background: var(--accent-soft); color: var(--accent);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value mono" style="color: var(--accent);">
+              <span class="count-up" data-target="{{ metrics.total_recoverable_kwh }}" data-decimals="2">{{ "%.2f"|format(metrics.total_recoverable_kwh) }}</span> kWh
+            </div>
+            <div class="kpi-sub">Second-life storage unlocked</div>
+          </div>
+
+          <div class="card kpi-card" style="border-top-color: var(--indigo);">
+            <div class="kpi-head">
+              <span class="kpi-label">Fleet Diversion Rate</span>
+              <span class="kpi-icon" style="background: var(--indigo-soft); color: #D8B4FE;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value mono" style="color: #E9D5FF;">
+              <span class="count-up" data-target="{{ metrics.diversion_rate_percent }}" data-decimals="1">{{ "%.1f"|format(metrics.diversion_rate_percent) }}</span>%
+            </div>
+            <div class="kpi-sub">{{ metrics.decision_counts.REUSE_CANDIDATE }} reuse-qualified modules</div>
+          </div>
+
+          <div class="card kpi-card" style="border-top-color: var(--teal);">
+            <div class="kpi-head">
+              <span class="kpi-label">Virtual Storage Packs</span>
+              <span class="kpi-icon" style="background: var(--teal-soft); color: var(--teal);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value mono count-up" data-target="{{ metrics.total_packs }}" data-decimals="0" style="color: var(--teal);">{{ metrics.total_packs }}</div>
+            <div class="kpi-sub">&le; 6% SoH &amp; &le; 1.2 m&Omega; spread</div>
+          </div>
+
+          <div class="card kpi-card" style="border-top-color: var(--amber);">
+            <div class="kpi-head">
+              <span class="kpi-label">Est. Mass Diverted</span>
+              <span class="kpi-icon" style="background: var(--amber-soft); color: var(--amber);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              </span>
+            </div>
+            <div class="kpi-value mono" style="color: var(--amber);">
+              <span class="count-up" data-target="{{ metrics.estimated_mass_diverted_kg }}" data-decimals="1">{{ "%.1f"|format(metrics.estimated_mass_diverted_kg) }}</span> kg
+            </div>
+            <div class="kpi-sub">Sim estimate (~11.5 kg/kWh)</div>
+          </div>
+        </section>
+
+        <!-- Interactive Pipeline Architecture Strip -->
+        <div class="pipeline-strip">
+          <div class="pipe-step"><span class="pipe-num mono">1</span> Intake Validation <span class="mono" style="color:var(--cyan);">({{ metrics.total_screened }})</span></div>
+          <span class="pipe-arrow">&rarr;</span>
+          <div class="pipe-step"><span class="pipe-num mono">2</span> Safety &amp; SoH Scoring</div>
+          <span class="pipe-arrow">&rarr;</span>
+          <div class="pipe-step"><span class="pipe-num mono">3</span> 4-Lane Triage <span class="mono" style="color:var(--accent);">({{ metrics.decision_counts.REUSE_CANDIDATE }} Reuse)</span></div>
+          <span class="pipe-arrow">&rarr;</span>
+          <div class="pipe-step"><span class="pipe-num mono">4</span> Greedy Pack Assembly <span class="mono" style="color:var(--accent);">({{ metrics.total_packs }} Packs)</span></div>
+        </div>
+
+        <!-- Tab 1: Dashboard & Analytics -->
+        <section id="tab-dashboard" class="tab-panel {% if active_tab == 'dashboard' %}active{% endif %}">
+          <div class="dash-grid">
+            <div class="card span-12">
+              <div class="section-title">
+                <span>4-Lane UL 1974 Safety &amp; Triage Distribution</span>
+                <span class="section-subtitle">Click any lane card to filter the Screening Audit table</span>
+              </div>
+              <div class="triage-grid">
+                <button type="button" class="triage-card" onclick="jumpToLaneAudit('REUSE_CANDIDATE')">
+                  <div class="triage-top">
+                    <span class="triage-name">REUSE CANDIDATE</span>
+                    <span class="triage-pct mono" style="background: var(--teal-soft); color: #5EEAD4;">{{ "%.1f"|format(metrics.decision_percentages.REUSE_CANDIDATE) }}%</span>
+                  </div>
+                  <div class="triage-count mono" style="color: var(--teal);">{{ metrics.decision_counts.REUSE_CANDIDATE }}</div>
+                  <div class="progress-track">
+                    <div class="progress-fill" style="width: {{ metrics.decision_percentages.REUSE_CANDIDATE }}%; background: linear-gradient(90deg, #2DD4BF, #22D3EE);"></div>
+                  </div>
+                </button>
+
+                <button type="button" class="triage-card" onclick="jumpToLaneAudit('INSPECTION_REQUIRED')">
+                  <div class="triage-top">
+                    <span class="triage-name">INSPECTION REQUIRED</span>
+                    <span class="triage-pct mono" style="background: var(--amber-soft); color: #FBBF24;">{{ "%.1f"|format(metrics.decision_percentages.INSPECTION_REQUIRED) }}%</span>
+                  </div>
+                  <div class="triage-count mono" style="color: var(--amber);">{{ metrics.decision_counts.INSPECTION_REQUIRED }}</div>
+                  <div class="progress-track">
+                    <div class="progress-fill" style="width: {{ metrics.decision_percentages.INSPECTION_REQUIRED }}%; background: var(--amber);"></div>
+                  </div>
+                </button>
+
+                <button type="button" class="triage-card" onclick="jumpToLaneAudit('SAFETY_HOLD')">
+                  <div class="triage-top">
+                    <span class="triage-name">SAFETY HOLD</span>
+                    <span class="triage-pct mono" style="background: var(--crimson-soft); color: #F87171;">{{ "%.1f"|format(metrics.decision_percentages.SAFETY_HOLD) }}%</span>
+                  </div>
+                  <div class="triage-count mono" style="color: var(--crimson);">{{ metrics.decision_counts.SAFETY_HOLD }}</div>
+                  <div class="progress-track">
+                    <div class="progress-fill" style="width: {{ metrics.decision_percentages.SAFETY_HOLD }}%; background: var(--crimson);"></div>
+                  </div>
+                </button>
+
+                <button type="button" class="triage-card" onclick="jumpToLaneAudit('RECYCLING_ASSESSMENT')">
+                  <div class="triage-top">
+                    <span class="triage-name">RECYCLING ASSESSMENT</span>
+                    <span class="triage-pct mono" style="background: var(--slate-soft); color: #CBD5E1;">{{ "%.1f"|format(metrics.decision_percentages.RECYCLING_ASSESSMENT) }}%</span>
+                  </div>
+                  <div class="triage-count mono" style="color: #94A3B8;">{{ metrics.decision_counts.RECYCLING_ASSESSMENT }}</div>
+                  <div class="progress-track">
+                    <div class="progress-fill" style="width: {{ metrics.decision_percentages.RECYCLING_ASSESSMENT }}%; background: var(--slate);"></div>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <div class="card span-6">
+              <div class="section-title">
+                <span>Second-Life Capacity by Application</span>
+                <span class="section-subtitle">Assembled pack energy (kWh)</span>
+              </div>
+              <div id="appChartWrap" style="position: relative; height: 260px; width: 100%;">
+                <canvas id="appChart"></canvas>
+              </div>
+            </div>
+
+            <div class="card span-6">
+              <div class="section-title">
+                <span>4-Lane Fleet Triage Breakdown</span>
+                <span class="section-subtitle">Interactive disposition share</span>
+              </div>
+              <div id="triageChartWrap" style="position: relative; height: 260px; width: 100%;">
+                <canvas id="triageDonutChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 2: Virtual Packs Explorer -->
+        <section id="tab-packs" class="tab-panel {% if active_tab == 'packs' %}active{% endif %}">
+          <div class="card">
+            <div class="section-title">
+              <span>Interactive Virtual Packs Explorer</span>
+              <span class="section-subtitle">Filter by target application or click any <span class="mono">BATT-xxx</span> pill to inspect telemetry</span>
+            </div>
+
+            <div class="packs-toolbar">
+              <div class="pill-group" id="pack-app-filters">
+                <button type="button" class="filter-pill active" onclick="filterPacks('ALL', this)">All Packs ({{ packs|length }})</button>
+                <button type="button" class="filter-pill" onclick="filterPacks('Community Microgrid Storage', this)">Microgrid</button>
+                <button type="button" class="filter-pill" onclick="filterPacks('Solar Energy Storage', this)">Solar Storage</button>
+                <button type="button" class="filter-pill" onclick="filterPacks('Solar Streetlight Storage', this)">Streetlight</button>
+                <button type="button" class="filter-pill" onclick="filterPacks('Low-Power Backup Systems', this)">Backup</button>
+              </div>
+              <span id="pack-filter-count" class="mono" style="font-size:0.78rem; color:var(--muted);">Showing {{ packs|length }} packs</span>
+            </div>
+
+            {% if packs %}
+            <div class="packs-grid" id="packs-grid">
+              {% for p in packs %}
+              <article class="pack-card" data-app="{{ p.application_name }}">
+                <div class="pack-header">
+                  <div>
+                    <span class="pack-id-badge mono">{{ p.pack_id }}</span>
+                    <div class="pack-app-title">{{ p.application_name }}</div>
+                  </div>
+                  <div class="pack-kwh mono">{{ "%.2f"|format(p.estimated_energy_kwh) }} kWh</div>
+                </div>
+
+                <div class="pack-pills">
+                  <span class="chem-badge chem-{{ p.chemistry }}">{{ p.chemistry }}</span>
+                  <span class="spec-pill mono">{{ "%.0f"|format(p.nominal_voltage) }}V</span>
+                  <span class="spec-pill mono">{{ p.module_count }} Modules</span>
+                  <span class="spec-pill mono">{{ "%.1f"|format(p.total_capacity_ah) }} Ah</span>
+                  <span class="spec-pill mono {% if p.resistance_spread_mohm <= 0.6 %}r-pill-ok{% else %}r-pill-warn{% endif %}">
+                    R-Spread: {{ "%.2f"|format(p.resistance_spread_mohm) }} m&Omega;
+                  </span>
+                </div>
+
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:0.76rem; margin-bottom:4px;">
+                    <span style="color:var(--muted);">Average Pack SoH</span>
+                    <span class="mono" style="color:var(--teal); font-weight:700;">{{ "%.2f"|format(p.avg_soh_percent) }}%</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" style="width: {{ [p.avg_soh_percent, 100]|min }}%; background: linear-gradient(90deg, #2DD4BF, #22D3EE);"></div>
+                  </div>
+                </div>
+
+                <div class="pack-members-wrap">
+                  {% for mid in p.member_ids %}
+                  <button type="button" class="module-pill-btn mono" onclick="openModuleDrawer('{{ mid }}')">{{ mid }}</button>
+                  {% endfor %}
+                </div>
+              </article>
+              {% endfor %}
+            </div>
+            {% else %}
+            <p style="color: var(--muted); margin: 8px 0;">No complete virtual packs could be assembled for the current batch. Upload a larger batch or add compatible modules.</p>
+            {% endif %}
+          </div>
+        </section>
+
+        <!-- Tab 3: Guided Manual Add Module -->
+        <section id="tab-manual" class="tab-panel {% if active_tab == 'manual' %}active{% endif %}">
+          <div class="card">
+            <div class="section-title">
+              <span>Guided Manual Module Intake</span>
+              <span class="section-subtitle">Choose a quick scenario preset or customize telemetry for live SoH &amp; triage preview</span>
+            </div>
+
+            <div class="preset-row">
+              <button type="button" class="filter-pill" onclick="applyPreset('LFP', 48, 100, 89, 4.7, 680, 32, false, false)">Preset: Healthy LFP (Reuse)</button>
+              <button type="button" class="filter-pill" onclick="applyPreset('NMC', 48, 120, 82, 12.1, 1450, 44, false, false)">Preset: High-Resistance NMC (Inspect)</button>
+              <button type="button" class="filter-pill" onclick="applyPreset('NCA', 48, 110, 91, 5.4, 720, 35, true, false)">Preset: Damaged Cell (Safety Hold)</button>
+              <button type="button" class="filter-pill" onclick="applyPreset('NMC', 48, 120, 62, 13.5, 2280, 52, false, false)">Preset: Degraded Pack (Recycle)</button>
+            </div>
+
+            <form action="/" method="post" class="manual-layout">
+              <input type="hidden" name="action" value="manual_add" />
+              <div>
+                <div class="form-section">
+                  <div class="form-section-title">1. Module Identity &amp; Chemistry</div>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label>Battery ID</label>
+                      <input id="m-id" type="text" name="battery_id" value="BATT-127" required oninput="updateLivePreview()" />
+                    </div>
+                    <div class="field">
+                      <label>Chemistry</label>
+                      <select id="m-chem" name="chemistry" onchange="updateLivePreview()">
+                        <option value="LFP">LFP (4.2 m&Omega; base)</option>
+                        <option value="NMC">NMC (5.5 m&Omega; base)</option>
+                        <option value="NCA">NCA (5.0 m&Omega; base)</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-section">
+                  <div class="form-section-title">2. Electrical &amp; Capacity Specs</div>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label>Nominal Voltage (V)</label>
+                      <input id="m-volt" type="number" step="0.1" name="nominal_voltage" value="48.0" required oninput="updateLivePreview()" />
+                    </div>
+                    <div class="field">
+                      <label>Rated Capacity (Ah)</label>
+                      <input id="m-rated" type="number" step="0.1" name="rated_capacity_ah" value="100.0" required oninput="updateLivePreview()" />
+                    </div>
+                    <div class="field">
+                      <label>Measured Capacity (Ah)</label>
+                      <input id="m-meas" type="number" step="0.1" name="measured_capacity_ah" value="88.0" required oninput="updateLivePreview()" />
+                    </div>
+                    <div class="field">
+                      <label>Internal Resistance (m&Omega;)</label>
+                      <input id="m-res" type="number" step="0.01" name="internal_resistance_mohm" value="4.8" required oninput="updateLivePreview()" />
+                    </div>
+                    <div class="field">
+                      <label>Cycle Count</label>
+                      <input id="m-cyc" type="number" name="cycle_count" value="750" required oninput="updateLivePreview()" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-section">
+                  <div class="form-section-title">3. Thermal &amp; Safety Flags</div>
+                  <div class="form-grid">
+                    <div class="field">
+                      <label>Max Temperature (&deg;C)</label>
+                      <input id="m-temp" type="number" step="0.1" name="max_temperature_c" value="33.5" required oninput="updateLivePreview()" />
+                    </div>
+                  </div>
+                  <div class="checks-row">
+                    <label class="check-label">
+                      <input id="m-dmg" type="checkbox" name="physical_damage" value="1" onchange="updateLivePreview()" />
+                      Physical Damage Detected
+                    </label>
+                    <label class="check-label">
+                      <input id="m-flt" type="checkbox" name="fault_flag" value="1" onchange="updateLivePreview()" />
+                      Active BMS Fault Flag
+                    </label>
+                  </div>
+                </div>
+
+                <button class="btn" type="submit" style="padding: 11px 22px; font-size: 0.9rem;">
+                  Add Module &amp; Run Pipeline
+                </button>
+              </div>
+
+              <aside class="preview-card">
+                <div class="form-section-title" style="margin:0;">Live Pre-Screening Preview</div>
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                  <div>
+                    <div style="font-size: 0.76rem; color: var(--muted);">State of Health</div>
+                    <div id="pv-soh" class="mono" style="font-size: 2rem; font-weight: 800; color: var(--accent);">88.0%</div>
+                  </div>
+                  <svg width="70" height="70" viewBox="0 0 70 70">
+                    <circle cx="35" cy="35" r="28" fill="none" stroke="#1E293B" stroke-width="7" />
+                    <circle id="pv-ring" cx="35" cy="35" r="28" fill="none" stroke="#10B981" stroke-width="7" stroke-dasharray="154.8 175.9" stroke-linecap="round" transform="rotate(-90 35 35)" />
+                  </svg>
+                </div>
+
+                <div style="display:grid; gap:9px; font-size:0.82rem; border-top:1px solid var(--border); padding-top:12px;">
+                  <div style="display:flex; justify-content:space-between;">
+                    <span style="color:var(--muted);">Module Energy</span>
+                    <span id="pv-kwh" class="mono" style="font-weight:700;">4.22 kWh</span>
+                  </div>
+                  <div style="display:flex; justify-content:space-between;">
+                    <span style="color:var(--muted);">Resistance Ratio</span>
+                    <span id="pv-rratio" class="mono" style="font-weight:700;">1.14x</span>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="color:var(--muted);">Projected Triage</span>
+                    <span id="pv-decision" class="badge badge-REUSE_CANDIDATE">REUSE_CANDIDATE</span>
+                  </div>
+                </div>
+
+                <p style="font-size: 0.75rem; color: var(--subtle); margin: 0; border-top: 1px solid var(--border); padding-top: 10px;">
+                  Server-side <span class="mono">core/</span> computes the authoritative score, safety hold overrides, and virtual pack assignments.
+                </p>
+              </aside>
+            </form>
+          </div>
+        </section>
+
+        <!-- Tab 4: Fast Search, Filtering, Sorting & Export -->
+        <section id="tab-audit" class="tab-panel {% if active_tab == 'audit' %}active{% endif %}">
+          <div class="card">
+            <div class="audit-toolbar">
+              <div class="audit-controls">
+                <input id="audit-search" class="search-input" type="text" placeholder="Search Battery ID, Application, or Reason (press '/')..." oninput="filterAuditTable()" />
+                <select id="chem-filter" class="filter-select" onchange="filterAuditTable()">
+                  <option value="ALL">All Chemistries</option>
+                  <option value="LFP">LFP</option>
+                  <option value="NMC">NMC</option>
+                  <option value="NCA">NCA</option>
+                </select>
+                <span id="audit-count-label" class="mono" style="font-size: 0.76rem; color: var(--muted);">
+                  Showing {{ assessments|length }} of {{ assessments|length }} modules
+                </span>
+              </div>
+              <button class="btn-ghost" type="button" onclick="exportFilteredCsv()">Export Filtered CSV</button>
+            </div>
+
+            <div class="pill-group" style="margin-bottom: 12px;">
+              <button type="button" class="filter-pill active" data-lane="ALL" onclick="setDecisionFilter('ALL', this)">All</button>
+              <button type="button" class="filter-pill" data-lane="REUSE_CANDIDATE" onclick="setDecisionFilter('REUSE_CANDIDATE', this)">REUSE_CANDIDATE</button>
+              <button type="button" class="filter-pill" data-lane="INSPECTION_REQUIRED" onclick="setDecisionFilter('INSPECTION_REQUIRED', this)">INSPECTION_REQUIRED</button>
+              <button type="button" class="filter-pill" data-lane="SAFETY_HOLD" onclick="setDecisionFilter('SAFETY_HOLD', this)">SAFETY_HOLD</button>
+              <button type="button" class="filter-pill" data-lane="RECYCLING_ASSESSMENT" onclick="setDecisionFilter('RECYCLING_ASSESSMENT', this)">RECYCLING_ASSESSMENT</button>
+            </div>
+
+            <div class="table-scroll">
+              <table id="audit-table">
+                <thead>
+                  <tr>
+                    <th class="sortable" onclick="sortAuditTable(0, 'text')">Battery ID &#x2195;</th>
+                    <th>Chem</th>
+                    <th>Capacity</th>
+                    <th class="sortable" onclick="sortAuditTable(3, 'num')">SoH % &#x2195;</th>
+                    <th class="sortable" onclick="sortAuditTable(4, 'num')">Score &#x2195;</th>
+                    <th>Decision</th>
+                    <th>Matched Application</th>
+                    <th>Diagnostic Reason</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for a in assessments %}
+                  <tr
+                    data-id="{{ a.battery_id }}"
+                    data-chem="{{ a.chemistry }}"
+                    data-decision="{{ a.decision }}"
+                    data-soh="{{ a.soh_percent }}"
+                    data-score="{{ a.health_score }}"
+                    data-search="{{ (a.battery_id ~ ' ' ~ (a.recommended_app or '') ~ ' ' ~ a.reason)|lower }}"
+                    onclick="openModuleDrawer('{{ a.battery_id }}')"
+                  >
+                    <td class="mono" style="font-weight:700; color:var(--cyan);">{{ a.battery_id }}</td>
+                    <td><span class="chem-badge chem-{{ a.chemistry }}">{{ a.chemistry }}</span></td>
+                    <td class="mono">{{ "%.1f"|format(a.measured_capacity_ah) }} / {{ "%.0f"|format(a.rated_capacity_ah) }} Ah</td>
+                    <td>
+                      <div class="soh-cell">
+                        <span class="mono" style="width:48px;">{{ "%.1f"|format(a.soh_percent) }}%</span>
+                        <div class="soh-mini-track">
+                          <div class="progress-fill" style="width:{{ [a.soh_percent, 100]|min }}%; background:{% if a.soh_percent >= 70 %}var(--teal){% elif a.soh_percent >= 60 %}var(--amber){% else %}var(--crimson){% endif %};"></div>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="mono">{{ "%.1f"|format(a.health_score) }}</td>
+                    <td><span class="badge badge-{{ a.decision }}">{{ a.decision }}</span></td>
+                    <td>{{ a.recommended_app or "-" }}</td>
+                    <td style="color: var(--muted);">{{ a.reason }}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <footer class="disclaimer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span>{{ metrics.disclaimer }}</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Interactive Slide-Over Telemetry Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop" onclick="closeModuleDrawer()"></div>
+  <aside id="module-drawer" class="drawer" aria-hidden="true">
+    <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border); padding-bottom:12px;">
+      <div>
+        <div style="font-size:0.74rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.05em;">Module Telemetry Inspector</div>
+        <h2 id="dr-id" class="mono" style="margin:2px 0 0; font-size:1.35rem; color:var(--cyan);">BATT-001</h2>
+      </div>
+      <button type="button" class="btn-ghost" onclick="closeModuleDrawer()">Close &times;</button>
+    </div>
+
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <span id="dr-chem" class="chem-badge chem-LFP">LFP</span>
+      <span id="dr-decision" class="badge badge-REUSE_CANDIDATE">REUSE_CANDIDATE</span>
+    </div>
+
+    <div class="drawer-kv">
+      <div class="kv-box">
+        <div class="kv-k">State of Health</div>
+        <div id="dr-soh" class="kv-v mono" style="color:var(--accent);">0.0%</div>
+      </div>
+      <div class="kv-box">
+        <div class="kv-k">Health Score</div>
+        <div id="dr-score" class="kv-v mono">0.0</div>
+      </div>
+      <div class="kv-box">
+        <div class="kv-k">Measured / Rated</div>
+        <div id="dr-cap" class="kv-v mono">0 / 0 Ah</div>
+      </div>
+      <div class="kv-box">
+        <div class="kv-k">Nominal Voltage</div>
+        <div id="dr-volt" class="kv-v mono">48.0 V</div>
+      </div>
+      <div class="kv-box">
+        <div class="kv-k">Internal Resistance</div>
+        <div id="dr-res" class="kv-v mono">0.0 m&Omega;</div>
+      </div>
+      <div class="kv-box">
+        <div class="kv-k">Cycles &amp; Max Temp</div>
+        <div id="dr-cyc" class="kv-v mono">0 / 0&deg;C</div>
+      </div>
+    </div>
+
+    <div class="kv-box">
+      <div class="kv-k">Matched Second-Life Application</div>
+      <div id="dr-app" class="kv-v" style="color:var(--accent); font-size:0.92rem;">-</div>
+    </div>
+
+    <div class="kv-box">
+      <div class="kv-k">Safety &amp; Diagnostic Reason</div>
+      <div id="dr-reason" style="font-size:0.84rem; color:var(--text); margin-top:4px;">-</div>
+    </div>
+
+    <button type="button" class="btn" onclick="locateFromDrawer()">Highlight in Screening Audit</button>
+  </aside>
+
+  <script>
+    const modulesData = {{ (assessments if assessments is defined else []) | tojson }};
+    const moduleLookup = {};
+    modulesData.forEach(m => { moduleLookup[m.battery_id] = m; });
+
+    let activeDecisionFilter = "ALL";
+    let sortState = { col: 0, asc: true };
+    let currentDrawerId = null;
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+      const panel = document.getElementById("tab-" + tabName);
+      if (panel) panel.classList.add("active");
+
+      if (btn) {
+        btn.classList.add("active");
+      } else {
+        const target = document.querySelector(`.nav-item[data-tab="${tabName}"]`);
+        if (target) target.classList.add("active");
+      }
+
+      if (tabName === "dashboard") {
+        if (window._appChartInstance) window._appChartInstance.resize();
+        if (window._triageChartInstance) window._triageChartInstance.resize();
+      }
+    }
+
+    // Keyboard shortcuts: 1-4 tabs, '/' focuses audit search, Esc closes drawer
+    document.addEventListener("keydown", e => {
+      const tag = (e.target && e.target.tagName) || "";
+      if (e.key === "Escape") {
+        closeModuleDrawer();
+        return;
+      }
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+      if (e.key === "1") switchTab("dashboard");
+      else if (e.key === "2") switchTab("packs");
+      else if (e.key === "3") switchTab("manual");
+      else if (e.key === "4") switchTab("audit");
+      else if (e.key === "/") {
+        e.preventDefault();
+        switchTab("audit");
+        document.getElementById("audit-search").focus();
+      }
+    });
+
+    function jumpToLaneAudit(lane) {
+      switchTab("audit");
+      const btn = document.querySelector(`.filter-pill[data-lane="${lane}"]`);
+      if (btn) setDecisionFilter(lane, btn);
+    }
+
+    // Slide-Over Telemetry Drawer
+    function openModuleDrawer(batteryId) {
+      const mod = moduleLookup[batteryId];
+      if (!mod) return;
+      currentDrawerId = batteryId;
+
+      document.getElementById("dr-id").textContent = mod.battery_id;
+      const chemEl = document.getElementById("dr-chem");
+      chemEl.textContent = mod.chemistry;
+      chemEl.className = "chem-badge chem-" + mod.chemistry;
+
+      const decEl = document.getElementById("dr-decision");
+      decEl.textContent = mod.decision;
+      decEl.className = "badge badge-" + mod.decision;
+
+      document.getElementById("dr-soh").textContent = Number(mod.soh_percent).toFixed(2) + "%";
+      document.getElementById("dr-score").textContent = Number(mod.health_score).toFixed(2);
+      document.getElementById("dr-cap").textContent = `${Number(mod.measured_capacity_ah).toFixed(1)} / ${Number(mod.rated_capacity_ah).toFixed(0)} Ah`;
+      document.getElementById("dr-volt").textContent = Number(mod.nominal_voltage).toFixed(1) + " V";
+      document.getElementById("dr-res").textContent = Number(mod.internal_resistance_mohm).toFixed(2) + " mΩ";
+      document.getElementById("dr-cyc").textContent = `${mod.cycle_count} / ${Number(mod.max_temperature_c).toFixed(1)}°C`;
+      document.getElementById("dr-app").textContent = mod.recommended_app || "Not assigned";
+      document.getElementById("dr-reason").textContent = mod.reason || "-";
+
+      document.getElementById("drawer-backdrop").classList.add("open");
+      document.getElementById("module-drawer").classList.add("open");
+    }
+
+    function closeModuleDrawer() {
+      document.getElementById("drawer-backdrop").classList.remove("open");
+      document.getElementById("module-drawer").classList.remove("open");
+    }
+
+    function locateFromDrawer() {
+      if (!currentDrawerId) return;
+      const id = currentDrawerId;
+      closeModuleDrawer();
+      switchTab("audit");
+      document.getElementById("audit-search").value = id;
+      const allBtn = document.querySelector('.filter-pill[data-lane="ALL"]');
+      if (allBtn) setDecisionFilter("ALL", allBtn);
+      document.querySelectorAll("#audit-table tbody tr").forEach(row => {
+        row.classList.toggle("highlight-row", row.dataset.id === id);
+      });
+    }
+
+    // Virtual Packs Filter
+    function filterPacks(appName, btn) {
+      document.querySelectorAll("#pack-app-filters .filter-pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      const cards = document.querySelectorAll("#packs-grid .pack-card");
+      let shown = 0;
+      cards.forEach(c => {
+        const match = appName === "ALL" || c.dataset.app === appName;
+        c.style.display = match ? "" : "none";
+        if (match) shown++;
+      });
+      document.getElementById("pack-filter-count").textContent = `Showing ${shown} packs`;
+    }
+
+    // Drag-and-Drop CSV Dropzone
+    const dropzone = document.getElementById("csv-dropzone");
+    const fileInput = document.getElementById("csv-file-input");
+    const fileLabel = document.getElementById("selected-file-name");
+
+    fileInput.addEventListener("change", () => {
+      fileLabel.textContent = fileInput.files.length ? fileInput.files[0].name : "Drop CSV here";
+    });
+
+    ["dragenter", "dragover"].forEach(evt => {
+      dropzone.addEventListener(evt, e => {
+        e.preventDefault();
+        dropzone.classList.add("drag-over");
+      });
+    });
+
+    ["dragleave", "drop"].forEach(evt => {
+      dropzone.addEventListener(evt, e => {
+        e.preventDefault();
+        dropzone.classList.remove("drag-over");
+      });
+    });
+
+    dropzone.addEventListener("drop", e => {
+      if (e.dataTransfer.files && e.dataTransfer.files.length) {
+        fileInput.files = e.dataTransfer.files;
+        fileLabel.textContent = e.dataTransfer.files[0].name;
+      }
+    });
+
+    function downloadSampleCsv() {
+      const sampleRows = [
+        "battery_id,chemistry,nominal_voltage,rated_capacity_ah,measured_capacity_ah,internal_resistance_mohm,cycle_count,max_temperature_c,physical_damage,fault_flag,record_source",
+        "BATT-101,LFP,48.0,100.0,88.5,4.9,820,31.4,0,0,CSV_BATCH_01",
+        "BATT-102,LFP,48.0,100.0,83.2,5.3,1150,34.8,0,0,CSV_BATCH_01",
+        "BATT-103,NMC,48.0,120.0,104.4,6.4,690,33.2,0,0,CSV_BATCH_01",
+        "BATT-104,NMC,48.0,120.0,91.8,7.9,1180,39.5,0,0,CSV_BATCH_01",
+        "BATT-105,NCA,48.0,110.0,96.5,5.8,740,32.6,0,0,CSV_BATCH_01",
+        "BATT-106,NCA,48.0,110.0,74.8,9.4,1590,43.1,0,0,CSV_BATCH_01",
+        "BATT-107,LFP,48.0,100.0,64.0,9.8,2420,46.2,0,0,CSV_BATCH_01",
+        "BATT-108,NMC,48.0,120.0,58.2,12.6,2100,51.0,0,0,CSV_BATCH_01",
+        "BATT-109,NCA,48.0,110.0,86.0,6.1,910,35.5,1,0,CSV_BATCH_01",
+        "BATT-110,LFP,48.0,100.0,79.5,5.9,1340,37.0,0,1,CSV_BATCH_01"
+      ];
+      const blob = new Blob([sampleRows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "recell_sample_batch.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Manual Add Presets + Live Preview
+    function applyPreset(chem, volt, rated, meas, res, cyc, temp, dmg, flt) {
+      document.getElementById("m-chem").value = chem;
+      document.getElementById("m-volt").value = volt;
+      document.getElementById("m-rated").value = rated;
+      document.getElementById("m-meas").value = meas;
+      document.getElementById("m-res").value = res;
+      document.getElementById("m-cyc").value = cyc;
+      document.getElementById("m-temp").value = temp;
+      document.getElementById("m-dmg").checked = dmg;
+      document.getElementById("m-flt").checked = flt;
+      updateLivePreview();
+    }
+
+    function updateLivePreview() {
+      const chem = document.getElementById("m-chem").value;
+      const volt = parseFloat(document.getElementById("m-volt").value) || 0;
+      const rated = parseFloat(document.getElementById("m-rated").value) || 0;
+      const meas = parseFloat(document.getElementById("m-meas").value) || 0;
+      const res = parseFloat(document.getElementById("m-res").value) || 0;
+      const dmg = document.getElementById("m-dmg").checked;
+      const flt = document.getElementById("m-flt").checked;
+
+      const baseR = chem === "LFP" ? 4.2 : (chem === "NMC" ? 5.5 : 5.0);
+      const soh = rated > 0 ? (meas / rated) * 100 : 0;
+      const kwh = (volt * meas) / 1000;
+      const rRatio = res > 0 ? res / baseR : 0;
+
+      document.getElementById("pv-soh").textContent = soh.toFixed(1) + "%";
+      document.getElementById("pv-kwh").textContent = kwh.toFixed(2) + " kWh";
+      document.getElementById("pv-rratio").textContent = rRatio.toFixed(2) + "x";
+
+      const ring = document.getElementById("pv-ring");
+      const circ = 2 * Math.PI * 28;
+      const fill = Math.max(0, Math.min(1, soh / 100)) * circ;
+      ring.setAttribute("stroke-dasharray", `${fill.toFixed(1)} ${circ.toFixed(1)}`);
+
+      let decision = "RECYCLING_ASSESSMENT";
+      if (dmg || flt) {
+        decision = "SAFETY_HOLD";
+      } else if (rated <= 0 || meas <= 0 || meas > rated * 1.05 || volt < 12 || volt > 800 || res <= 0) {
+        decision = "INSPECTION_REQUIRED";
+      } else if (soh >= 65 && rRatio > 2.0) {
+        decision = "INSPECTION_REQUIRED";
+      } else if (soh >= 70) {
+        decision = "REUSE_CANDIDATE";
+      } else if (soh >= 60) {
+        decision = "INSPECTION_REQUIRED";
+      }
+
+      const badge = document.getElementById("pv-decision");
+      badge.textContent = decision;
+      badge.className = "badge badge-" + decision;
+      const sohColor = decision === "REUSE_CANDIDATE" ? "#2DD4BF" : (decision === "SAFETY_HOLD" ? "#F43F5E" : "#FB923C");
+      document.getElementById("pv-soh").style.color = sohColor;
+      ring.setAttribute("stroke", sohColor);
+    }
+
+    // Screening Audit Filter, Sort & Export
+    function setDecisionFilter(decision, btn) {
+      activeDecisionFilter = decision;
+      document.querySelectorAll('#tab-audit .filter-pill').forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      filterAuditTable();
+    }
+
+    function filterAuditTable() {
+      const query = document.getElementById("audit-search").value.trim().toLowerCase();
+      const chemFilter = document.getElementById("chem-filter").value;
+      const rows = document.querySelectorAll("#audit-table tbody tr");
+      let shown = 0;
+
+      rows.forEach(row => {
+        const matchQuery = !query || row.dataset.search.includes(query);
+        const matchChem = chemFilter === "ALL" || row.dataset.chem === chemFilter;
+        const matchDec = activeDecisionFilter === "ALL" || row.dataset.decision === activeDecisionFilter;
+        const visible = matchQuery && matchChem && matchDec;
+        row.style.display = visible ? "" : "none";
+        if (visible) shown++;
+      });
+
+      document.getElementById("audit-count-label").textContent = `Showing ${shown} of ${rows.length} modules`;
+    }
+
+    function sortAuditTable(colIdx, kind) {
+      const tbody = document.querySelector("#audit-table tbody");
+      const rows = Array.from(tbody.querySelectorAll("tr"));
+      sortState.asc = sortState.col === colIdx ? !sortState.asc : true;
+      sortState.col = colIdx;
+
+      rows.sort((a, b) => {
+        let va, vb;
+        if (kind === "num") {
+          va = Number(colIdx === 3 ? a.dataset.soh : a.dataset.score);
+          vb = Number(colIdx === 3 ? b.dataset.soh : b.dataset.score);
+          return sortState.asc ? va - vb : vb - va;
+        }
+        va = a.dataset.id;
+        vb = b.dataset.id;
+        return sortState.asc ? va.localeCompare(vb) : vb.localeCompare(va);
+      });
+      rows.forEach(r => tbody.appendChild(r));
+    }
+
+    function exportFilteredCsv() {
+      const rows = Array.from(document.querySelectorAll("#audit-table tbody tr")).filter(r => r.style.display !== "none");
+      const lines = ["battery_id,chemistry,capacity,soh_percent,health_score,decision,matched_application,reason"];
+      rows.forEach(r => {
+        const cells = Array.from(r.querySelectorAll("td")).map(td => `"${td.innerText.replace(/\s+/g, " ").trim().replace(/"/g, '""')}"`);
+        lines.push(cells.join(","));
+      });
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "recell_filtered_audit.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Subtle KPI Count-up Animation
+    document.querySelectorAll(".count-up").forEach(el => {
+      const target = Number(el.dataset.target || 0);
+      const dec = Number(el.dataset.decimals || 0);
+      const duration = 420;
+      const start = performance.now();
+      function step(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = (target * eased).toFixed(dec);
+        if (t < 1) requestAnimationFrame(step);
+        else el.textContent = target.toFixed(dec);
+      }
+      requestAnimationFrame(step);
+    });
+
+    // Safe Jinja2 JSON payloads with defaults + Chart.js & SVG/HTML Fallbacks
+    const appEnergyMap = {{ ((app_energy if app_energy is defined else (metrics.app_energy_kwh if metrics is defined and metrics.app_energy_kwh is defined else {})) or {}) | tojson }};
+    const countsMap = {{ ((counts if counts is defined else (metrics.decision_counts if metrics is defined and metrics.decision_counts is defined else {})) or {}) | tojson }};
+    const fallbackAppLabels = {{ (app_labels if app_labels is defined else []) | tojson }};
+    const fallbackAppValues = {{ (app_values if app_values is defined else []) | tojson }};
+
+    const appEntries = Object.keys(appEnergyMap).length
+      ? Object.entries(appEnergyMap)
+      : fallbackAppLabels.map((lbl, idx) => [lbl, Number(fallbackAppValues[idx] || 0)]);
+    const appLabels = appEntries.map(([k]) => k);
+    const appValues = appEntries.map(([, v]) => Number(v) || 0);
+
+    const triageSeries = [
+      { label: "Reuse Candidate", value: Number(countsMap.REUSE_CANDIDATE || 0), color: "#2DD4BF" },
+      { label: "Inspection Required", value: Number(countsMap.INSPECTION_REQUIRED || 0), color: "#FB923C" },
+      { label: "Safety Hold", value: Number(countsMap.SAFETY_HOLD || 0), color: "#F43F5E" },
+      { label: "Recycling Assessment", value: Number(countsMap.RECYCLING_ASSESSMENT || 0), color: "#818CF8" }
+    ];
+
+    function renderFallbackAppBars() {
+      const wrap = document.getElementById("appChartWrap");
+      if (!wrap) return;
+      const maxVal = Math.max(...appValues, 1);
+      const colors = ["#EC4899", "#22D3EE", "#A855F7", "#FB923C"];
+      const rows = appLabels.map((lbl, idx) => {
+        const val = appValues[idx] || 0;
+        const pct = Math.max(val > 0 ? 4 : 0, Math.min(100, (val / maxVal) * 100));
+        return `
+          <div style="margin-bottom: 16px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-bottom:6px;">
+              <span style="color:#F8FAFC; font-weight:600;">${lbl}</span>
+              <span class="mono" style="color:${colors[idx % colors.length]}; font-weight:700;">${val.toFixed(2)} kWh</span>
+            </div>
+            <div class="progress-track" style="height:12px;">
+              <div class="progress-fill" style="width:${pct.toFixed(1)}%; background:${colors[idx % colors.length]};"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+      wrap.innerHTML = `<div style="display:flex; flex-direction:column; justify-content:center; height:100%; padding:6px 4px;">${rows}</div>`;
+    }
+
+    function renderFallbackTriageDonut() {
+      const wrap = document.getElementById("triageChartWrap");
+      if (!wrap) return;
+      const total = triageSeries.reduce((acc, s) => acc + s.value, 0);
+      const r = 74;
+      const cx = 96;
+      const cy = 96;
+      const circ = 2 * Math.PI * r;
+      let offset = 0;
+
+      const segments = total > 0
+        ? triageSeries.map(s => {
+            const len = (s.value / total) * circ;
+            const seg = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${s.color}" stroke-width="24" stroke-dasharray="${len.toFixed(2)} ${circ.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 ${cx} ${cy})" />`;
+            offset += len;
+            return seg;
+          }).join("")
+        : `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#334155" stroke-width="24" />`;
+
+      const legend = triageSeries.map(s => {
+        const pct = total > 0 ? ((s.value / total) * 100).toFixed(1) : "0.0";
+        return `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; font-size:0.82rem;">
+            <span style="display:flex; align-items:center; gap:8px; color:#CBD5E1;">
+              <span style="width:10px; height:10px; border-radius:3px; background:${s.color}; display:inline-block;"></span>
+              ${s.label}
+            </span>
+            <span class="mono" style="color:#F8FAFC; font-weight:700;">${s.value} (${pct}%)</span>
+          </div>
+        `;
+      }).join("");
+
+      wrap.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-around; height:100%; gap:12px;">
+          <svg width="192" height="192" viewBox="0 0 192 192" aria-label="Fleet Triage Donut">
+            <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#1E293B" stroke-width="24" />
+            ${segments}
+            <text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="#F8FAFC" font-size="22" font-weight="800" font-family="JetBrains Mono, monospace">${total}</text>
+            <text x="${cx}" y="${cy + 16}" text-anchor="middle" fill="#94A3B8" font-size="11">MODULES</text>
+          </svg>
+          <div style="min-width:190px; flex:1; max-width:250px;">${legend}</div>
+        </div>
+      `;
+    }
+
+    function initDashboardCharts() {
+      const appCtx = document.getElementById("appChart");
+      const donutCtx = document.getElementById("triageDonutChart");
+      if (typeof window.Chart === "undefined") {
+        renderFallbackAppBars();
+        renderFallbackTriageDonut();
+        return;
+      }
+
+      try {
+        if (appCtx) {
+          window._appChartInstance = new Chart(appCtx, {
+            type: "bar",
+            data: {
+              labels: appLabels,
+              datasets: [{
+                label: "Recoverable Energy (kWh)",
+                data: appValues,
+                backgroundColor: ["#EC4899", "#22D3EE", "#A855F7", "#FB923C"],
+                borderRadius: 6,
+                barThickness: 26
+              }]
+            },
+            options: {
+              indexAxis: "y",
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  backgroundColor: "#180F34",
+                  borderColor: "#EC4899",
+                  borderWidth: 1,
+                  titleColor: "#FAF5FF",
+                  bodyColor: "#22D3EE"
+                }
+              },
+              scales: {
+                x: { beginAtZero: true, grid: { color: "rgba(196,181,253,0.12)" }, ticks: { color: "#C4B5FD" } },
+                y: { grid: { display: false }, ticks: { color: "#FAF5FF", font: { weight: "600" } } }
+              }
+            }
+          });
+        }
+      } catch (_err) {
+        renderFallbackAppBars();
+      }
+
+      try {
+        if (donutCtx) {
+          window._triageChartInstance = new Chart(donutCtx, {
+            type: "doughnut",
+            data: {
+              labels: triageSeries.map(s => s.label),
+              datasets: [{
+                data: triageSeries.map(s => s.value),
+                backgroundColor: triageSeries.map(s => s.color),
+                borderColor: "#0D071A",
+                borderWidth: 3,
+                hoverOffset: 6
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              cutout: "66%",
+              plugins: {
+                legend: {
+                  position: "right",
+                  labels: { color: "#E9D5FF", boxWidth: 12, padding: 14, font: { size: 12 } }
+                },
+                tooltip: {
+                  backgroundColor: "#180F34",
+                  borderColor: "#EC4899",
+                  borderWidth: 1
+                }
+              }
+            }
+          });
+        }
+      } catch (_err) {
+        renderFallbackTriageDonut();
+      }
+    }
+
+    initDashboardCharts();
+    updateLivePreview();
+  </script>
+</body>
+</html>
