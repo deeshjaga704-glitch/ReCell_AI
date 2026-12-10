@@ -130,10 +130,6 @@ def index():
     if request.args.get("reset") == "1" or _SESSION_BATTERIES is None:
         _SESSION_BATTERIES, _SESSION_SOURCE, warnings = _load_default_batteries()
 
-        if request.method == "GET" and request.args.get("reset") == "1":
-        modules = []
-        source_name = "Empty Workspace (Reset)"
-        status_msg = "Workspace cleared — 0 modules screened. Upload a CSV or add a module manually."
     if request.method == "POST":
         action = request.form.get("action", "")
         uploaded_file = request.files.get("file")
